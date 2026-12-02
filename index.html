@@ -19,20 +19,30 @@
     }
     h1, h2 { margin-block-start: 0; }
     .deck-ready {
-      --slide-height: min(56.25vw, calc(100dvh - 4rem));
-      width: min(100%, calc(var(--slide-height) * 16 / 9));
+      width: min(100%, calc((100vh - 4rem) * 16 / 9));
+      width: min(100%, calc((100dvh - 4rem) * 16 / 9));
+      min-height: 100vh;
       min-height: 100dvh;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       align-content: center;
+      container-type: inline-size;
     }
     .deck-ready section {
       min-height: 0;
-      height: var(--slide-height);
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      padding: clamp(.75rem, 3cqw, 2.5rem);
+      font-size: clamp(1rem, 1.8cqw, 1.375rem);
+      line-height: 1.35;
       overflow: auto;
     }
+    .deck-ready h1, .deck-ready h2 { margin-block-end: .5em; }
+    .deck-ready p, .deck-ready ul { margin-block: 0 .65em; }
+    .deck-ready section > :last-child { margin-block-end: 0; }
     .deck-ready #slide-1:not([hidden]) {
       display: grid;
-      align-content: center;
+      align-content: safe center;
     }
     nav:not([hidden]) {
       display: flex;
@@ -44,9 +54,6 @@
       min-height: 2.75rem;
       font: inherit;
     }
-    @media (max-width: 600px) {
-      .deck-ready { --slide-height: calc(100dvh - 4rem); }
-    }
     @media print {
       @page { size: 16in 9in; margin: 0; }
       main, .deck-ready { display: block; width: 100%; min-height: 0; }
@@ -54,6 +61,7 @@
       section, .deck-ready section, .deck-ready #slide-1:not([hidden]) {
         display: block;
         height: auto;
+        aspect-ratio: auto;
         min-height: 0;
         overflow: visible;
         break-after: page;
