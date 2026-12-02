@@ -6,32 +6,59 @@
   <title>Beyond a Name</title>
   <style>
     * { box-sizing: border-box; }
-
     body { margin: 0; }
-
     main {
       width: min(100%, 177.7778vh);
       margin-inline: auto;
     }
-
     section {
       min-height: min(56.25vw, 100vh);
       padding: clamp(1rem, 4vw, 3rem);
       font-size: clamp(1rem, 1.6vw, 1.375rem);
       line-height: 1.4;
-      scroll-snap-align: start;
     }
-
-    html { scroll-snap-type: y proximity; }
-
     h1, h2 { margin-block-start: 0; }
-
+    .deck-ready {
+      --slide-height: min(56.25vw, calc(100dvh - 4rem));
+      width: min(100%, calc(var(--slide-height) * 16 / 9));
+      min-height: 100dvh;
+      display: grid;
+      align-content: center;
+    }
+    .deck-ready section {
+      min-height: 0;
+      height: var(--slide-height);
+      overflow: auto;
+    }
+    .deck-ready #slide-1:not([hidden]) {
+      display: grid;
+      align-content: center;
+    }
+    nav:not([hidden]) {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .5rem 1rem;
+    }
+    button {
+      min-height: 2.75rem;
+      font: inherit;
+    }
+    @media (max-width: 600px) {
+      .deck-ready { --slide-height: calc(100dvh - 4rem); }
+    }
     @media print {
       @page { size: 16in 9in; margin: 0; }
-      html { scroll-snap-type: none; }
-      main { width: 100%; }
-      section { min-height: 0; break-after: page; }
-      section:last-child { break-after: auto; }
+      main, .deck-ready { display: block; width: 100%; min-height: 0; }
+      nav:not([hidden]) { display: none; }
+      section, .deck-ready section, .deck-ready #slide-1:not([hidden]) {
+        display: block;
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+        break-after: page;
+      }
+      section:last-of-type { break-after: auto; }
     }
   </style>
 </head>
@@ -98,6 +125,54 @@
       </ul>
       <p>This development phase will establish the creative foundation for my first independent documentary while ensuring that the work remains informed by the community whose stories it seeks to share.</p>
     </section>
+    <nav aria-label="Slide navigation" hidden>
+      <button type="button" id="previous">Previous</button>
+      <button type="button" id="next">Next</button>
+    </nav>
   </main>
+  <script>
+    const deck = document.querySelector("main");
+    const slides = [...deck.querySelectorAll("section")];
+    const navigation = deck.querySelector("nav");
+    const previous = document.getElementById("previous");
+    const next = document.getElementById("next");
+    let current = 0;
+
+    function showSlide(index, focusHeading = false) {
+      current = Math.max(0, Math.min(index, slides.length - 1));
+      slides.forEach((slide, position) => {
+        slide.hidden = position !== current;
+      });
+      const active = slides[current];
+      active.scrollTop = 0;
+      previous.setAttribute("aria-disabled", String(current === 0));
+      next.setAttribute("aria-disabled", String(current === slides.length - 1));
+
+      if (focusHeading) {
+        const heading = active.querySelector("h1, h2");
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+    }
+
+    function moveBy(offset) {
+      const target = current + offset;
+      if (target >= 0 && target < slides.length) showSlide(target, true);
+    }
+
+    previous.addEventListener("click", () => moveBy(-1));
+    next.addEventListener("click", () => moveBy(1));
+    document.addEventListener("keydown", (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        moveBy(event.key === "ArrowLeft" ? -1 : 1);
+      }
+    });
+
+    deck.classList.add("deck-ready");
+    navigation.hidden = false;
+    showSlide(0);
+  </script>
 </body>
 </html>
