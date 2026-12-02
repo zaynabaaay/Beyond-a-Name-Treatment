@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Beyond a Name</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300&amp;display=swap">
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; }
@@ -40,9 +41,39 @@
     .deck-ready h1, .deck-ready h2 { margin-block-end: .5em; }
     .deck-ready p, .deck-ready ul { margin-block: 0 .65em; }
     .deck-ready section > :last-child { margin-block-end: 0; }
-    .deck-ready #slide-1:not([hidden]) {
-      display: grid;
-      align-content: safe center;
+    #slide-1 {
+      position: relative;
+      width: 100%;
+      min-height: 0;
+      aspect-ratio: 16 / 9;
+      padding: 0;
+      overflow: hidden;
+      container-type: inline-size;
+      background: #30261d url("assets/cover-background.png") center / cover no-repeat;
+      color: #E8DCC4;
+    }
+    #slide-1 h1, #slide-1 p {
+      position: absolute;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      margin: 0;
+      text-align: center;
+      white-space: nowrap;
+      font-family: "Cormorant Garamond", Georgia, serif;
+    }
+    #slide-1 h1 {
+      top: 38%;
+      font-size: 12.5cqw;
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1;
+    }
+    #slide-1 p {
+      top: 90%;
+      font-size: 1.7cqw;
+      font-weight: 400;
+      letter-spacing: .32em;
+      line-height: 1.2;
     }
     nav:not([hidden]) {
       display: flex;
@@ -58,13 +89,18 @@
       @page { size: 16in 9in; margin: 0; }
       main, .deck-ready { display: block; width: 100%; min-height: 0; }
       nav:not([hidden]) { display: none; }
-      section, .deck-ready section, .deck-ready #slide-1:not([hidden]) {
+      section, .deck-ready section {
         display: block;
         height: auto;
         aspect-ratio: auto;
         min-height: 0;
         overflow: visible;
         break-after: page;
+      }
+      #slide-1 {
+        height: 9in;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
       }
       section:last-of-type { break-after: auto; }
     }
@@ -74,7 +110,7 @@
   <main>
     <section id="slide-1" aria-labelledby="heading-1">
       <h1 id="heading-1">Beyond a Name</h1>
-      <p>Partial Documentary Treatment</p>
+      <p>PARTIAL DOCUMENTARY TREATMENT</p>
     </section>
     <section id="slide-2" aria-labelledby="heading-2">
       <h2 id="heading-2">01 — Logline</h2>
