@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Beyond a Name</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&amp;family=Montserrat:wght@500&amp;display=swap">
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; }
@@ -75,6 +76,44 @@
       letter-spacing: .32em;
       line-height: 1.2;
     }
+    section.treatment-section {
+      padding: 5.5cqw 7%;
+      background-color: #30261d;
+      color: #E8DCC4;
+      text-align: left;
+      font: 400 clamp(1rem, 1.55cqw, 1.25rem) / 1.6 "Libre Baskerville", Georgia, serif;
+    }
+    section.treatment-section h2 {
+      margin: 0 0 clamp(1rem, 3cqw, 2rem);
+      font: 500 clamp(.95rem, 1.9cqw, 1.5rem) / 1.35 Montserrat, Arial, sans-serif;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    section.treatment-section :is(p, ul) {
+      max-width: var(--copy-width, 74cqw);
+      margin: 0 0 1em;
+    }
+    section.treatment-section ul {
+      padding-inline-start: 1.3em;
+    }
+    section.treatment-section li + li {
+      margin-top: .35em;
+    }
+    section.treatment-section > :last-child {
+      margin-block-end: 0;
+    }
+    #slide-2 {
+      --copy-width: 64cqw;
+    }
+    #slide-2 p {
+      font-size: clamp(1.1rem, 2.25cqw, 1.75rem);
+    }
+    #slide-3, #slide-5, #slide-8 {
+      --copy-width: 82cqw;
+    }
+    @media (max-width: 600px) {
+      section.treatment-section :is(p, ul) { max-width: none; }
+    }
     nav:not([hidden]) {
       display: flex;
       justify-content: space-between;
@@ -102,6 +141,11 @@
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
       }
+      section.treatment-section {
+        min-height: 9in;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
       section:last-of-type { break-after: auto; }
     }
   </style>
@@ -112,38 +156,38 @@
       <h1 id="heading-1">Beyond a Name</h1>
       <p>PARTIAL DOCUMENTARY TREATMENT</p>
     </section>
-    <section id="slide-2" aria-labelledby="heading-2">
+    <section class="treatment-section" id="slide-2" aria-labelledby="heading-2">
       <h2 id="heading-2">01 — Logline</h2>
-      <p>Through personal testimonies, Somali poetry and cinematic imagery, Beyond a Name explores identity, belonging and the experiences of the historically marginalized Madhibaan community.</p>
+      <p>Through personal testimonies, Somali poetry and cinematic imagery, <em>Beyond a Name</em> explores identity, belonging and the experiences of the historically marginalized Madhibaan community.</p>
     </section>
-    <section id="slide-3" aria-labelledby="heading-3">
+    <section class="treatment-section" id="slide-3" aria-labelledby="heading-3">
       <h2 id="heading-3">02 — Proposed Narrative</h2>
-      <p>Beyond a Name takes inspiration from a poem my mother wrote years ago in response to the discrimination experienced by the Madhibaan community.</p>
+      <p><em>Beyond a Name</em> takes inspiration from a poem my mother wrote years ago in response to the discrimination experienced by the Madhibaan community.</p>
       <p>The documentary will bring together personal stories and poetic expression. Intimate interviews will allow participants to share their experiences in their own words, while cinematic imagery will offer glimpses into their everyday lives.</p>
       <p>Rather than approaching the documentary with a predetermined narrative, I want the stories shared by community members to guide its development. These conversations will also inform how my mother revisits and develops her poetry.</p>
       <p>The relationship between poetry and personal testimony will form the foundation of the film. The narrative structure, opening and conclusion will emerge through research and consultation.</p>
     </section>
-    <section id="slide-4" aria-labelledby="heading-4">
+    <section class="treatment-section" id="slide-4" aria-labelledby="heading-4">
       <h2 id="heading-4">03 — Participants and Community</h2>
       <p>One member of the Madhibaan community in Ottawa has already expressed her willingness to participate and share her story. During development, we hope to connect with additional community members who wish to contribute.</p>
       <p>My mother will play a central creative role, contributing her poetry, artistic vision and community connections.</p>
       <p>Participants will be encouraged to contribute to the creative process and determine which aspects of their lives they are comfortable sharing. Their dignity, privacy and safety will guide our decisions throughout development.</p>
     </section>
-    <section id="slide-5" aria-labelledby="heading-5">
+    <section class="treatment-section" id="slide-5" aria-labelledby="heading-5">
       <h2 id="heading-5">04 — Artistic Approach</h2>
       <p>Poetry holds an important place in Somali culture. It has long been used to express love, preserve history, resolve conflicts, communicate grievances and bring communities together.</p>
       <p>I want to explore how this tradition can be translated into a cinematic experience.</p>
       <p>The documentary will combine spoken poetry, intimate interviews, observational imagery and natural sound. My mother’s poetry may serve as a recurring narrative thread or as a response to the stories shared by participants. Its placement will be explored during development.</p>
       <p>Participants will be free to speak in Somali or English, with subtitles in the corresponding language.</p>
     </section>
-    <section id="slide-6" aria-labelledby="heading-6">
+    <section class="treatment-section" id="slide-6" aria-labelledby="heading-6">
       <h2 id="heading-6">05 — Look and Feel</h2>
       <p>The visual direction will be intimate, cinematic and reflective.</p>
       <p>I envision carefully composed portraits, natural lighting, expressive close-ups and observational imagery capturing the everyday lives of participants.</p>
       <p>The possibility of incorporating imagery from Somalia alongside footage from Canada will be explored during development, depending on community access, participant safety and future production resources.</p>
       <p>The imagery should communicate dignity, individuality and humanity rather than define the community solely through discrimination.</p>
     </section>
-    <section id="slide-7" aria-labelledby="heading-7">
+    <section class="treatment-section" id="slide-7" aria-labelledby="heading-7">
       <h2 id="heading-7">06 — Proposed Research</h2>
       <p>The development process will include:</p>
       <ul>
@@ -156,7 +200,7 @@
         <li>Development of the narrative structure and visual approach.</li>
       </ul>
     </section>
-    <section id="slide-8" aria-labelledby="heading-8">
+    <section class="treatment-section" id="slide-8" aria-labelledby="heading-8">
       <h2 id="heading-8">07 — Development Outcomes</h2>
       <p>By the end of the creation period, I intend to have established:</p>
       <ul>
