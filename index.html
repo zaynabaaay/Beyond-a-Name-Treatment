@@ -3,45 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
   <title>Beyond a Name</title>
   <style>
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      background: #110f0e;
+
+    body { margin: 0; }
+
+    main {
+      width: min(100%, 177.7778vh);
+      margin-inline: auto;
     }
-    .slide {
-      width: min(100vw, 177.777778vh);
-      width: min(100vw, 177.777778dvh);
-      aspect-ratio: 16 / 9;
-      container-type: inline-size;
-      display: grid;
-      align-items: center;
-      color: #f5eadd;
-      background:
-        radial-gradient(ellipse at 87% 60%, #5a342b 0%, transparent 58%),
-        linear-gradient(125deg, #211b19 15%, #372420 100%);
+
+    section {
+      min-height: min(56.25vw, 100vh);
+      padding: clamp(1rem, 4vw, 3rem);
+      font-size: clamp(1rem, 1.6vw, 1.375rem);
+      line-height: 1.4;
+      scroll-snap-align: start;
     }
-    .cover-title {
-      margin: 0 10cqw;
-      font: 400 12cqw / .86 Georgia, "Times New Roman", serif;
-      letter-spacing: -.075em;
-    }
-    .cover-title span { display: block; }
-    .cover-title span + span {
-      margin: .12em 0 0 .68em;
-      font-style: italic;
+
+    html { scroll-snap-type: y proximity; }
+
+    h1, h2 { margin-block-start: 0; }
+
+    @media print {
+      @page { size: 16in 9in; margin: 0; }
+      html { scroll-snap-type: none; }
+      main { width: 100%; }
+      section { min-height: 0; break-after: page; }
+      section:last-child { break-after: auto; }
     }
   </style>
 </head>
 <body>
-  <main class="slide">
-    <h1 class="cover-title"><span>Beyond</span> <span>a Name</span></h1>
+  <main>
+    <section id="slide-1" aria-labelledby="heading-1">
+      <h1 id="heading-1">Beyond a Name</h1>
+      <p>Partial Documentary Treatment</p>
+    </section>
+    <section id="slide-2" aria-labelledby="heading-2">
+      <h2 id="heading-2">01 — Logline</h2>
+      <p>Through personal testimonies, Somali poetry and cinematic imagery, Beyond a Name explores identity, belonging and the experiences of the historically marginalized Madhibaan community.</p>
+    </section>
+    <section id="slide-3" aria-labelledby="heading-3">
+      <h2 id="heading-3">02 — Proposed Narrative</h2>
+      <p>Beyond a Name takes inspiration from a poem my mother wrote years ago in response to the discrimination experienced by the Madhibaan community.</p>
+      <p>The documentary will bring together personal stories and poetic expression. Intimate interviews will allow participants to share their experiences in their own words, while cinematic imagery will offer glimpses into their everyday lives.</p>
+      <p>Rather than approaching the documentary with a predetermined narrative, I want the stories shared by community members to guide its development. These conversations will also inform how my mother revisits and develops her poetry.</p>
+      <p>The relationship between poetry and personal testimony will form the foundation of the film. The narrative structure, opening and conclusion will emerge through research and consultation.</p>
+    </section>
+    <section id="slide-4" aria-labelledby="heading-4">
+      <h2 id="heading-4">03 — Participants and Community</h2>
+      <p>One member of the Madhibaan community in Ottawa has already expressed her willingness to participate and share her story. During development, we hope to connect with additional community members who wish to contribute.</p>
+      <p>My mother will play a central creative role, contributing her poetry, artistic vision and community connections.</p>
+      <p>Participants will be encouraged to contribute to the creative process and determine which aspects of their lives they are comfortable sharing. Their dignity, privacy and safety will guide our decisions throughout development.</p>
+    </section>
+    <section id="slide-5" aria-labelledby="heading-5">
+      <h2 id="heading-5">04 — Artistic Approach</h2>
+      <p>Poetry holds an important place in Somali culture. It has long been used to express love, preserve history, resolve conflicts, communicate grievances and bring communities together.</p>
+      <p>I want to explore how this tradition can be translated into a cinematic experience.</p>
+      <p>The documentary will combine spoken poetry, intimate interviews, observational imagery and natural sound. My mother’s poetry may serve as a recurring narrative thread or as a response to the stories shared by participants. Its placement will be explored during development.</p>
+      <p>Participants will be free to speak in Somali or English, with subtitles in the corresponding language.</p>
+    </section>
+    <section id="slide-6" aria-labelledby="heading-6">
+      <h2 id="heading-6">05 — Look and Feel</h2>
+      <p>The visual direction will be intimate, cinematic and reflective.</p>
+      <p>I envision carefully composed portraits, natural lighting, expressive close-ups and observational imagery capturing the everyday lives of participants.</p>
+      <p>The possibility of incorporating imagery from Somalia alongside footage from Canada will be explored during development, depending on community access, participant safety and future production resources.</p>
+      <p>The imagery should communicate dignity, individuality and humanity rather than define the community solely through discrimination.</p>
+    </section>
+    <section id="slide-7" aria-labelledby="heading-7">
+      <h2 id="heading-7">06 — Proposed Research</h2>
+      <p>The development process will include:</p>
+      <ul>
+        <li>Research into the history and experiences of the Madhibaan community.</li>
+        <li>Community consultations and preliminary interviews.</li>
+        <li>Exploration of Somali poetry as a means of cultural expression and social change.</li>
+        <li>Collaborative development of the poem in response to community perspectives.</li>
+        <li>Exploration of potential documentary participants and locations.</li>
+        <li>Research into ethical representation, informed consent and participant safety.</li>
+        <li>Development of the narrative structure and visual approach.</li>
+      </ul>
+    </section>
+    <section id="slide-8" aria-labelledby="heading-8">
+      <h2 id="heading-8">07 — Development Outcomes</h2>
+      <p>By the end of the creation period, I intend to have established:</p>
+      <ul>
+        <li>A researched and developed documentary treatment.</li>
+        <li>A preliminary narrative structure informed by community consultations.</li>
+        <li>A developed poetic component.</li>
+        <li>A visual and artistic direction.</li>
+        <li>A participant involvement and consent framework.</li>
+        <li>A preproduction plan to guide the future realization of the documentary.</li>
+      </ul>
+      <p>This development phase will establish the creative foundation for my first independent documentary while ensuring that the work remains informed by the community whose stories it seeks to share.</p>
+    </section>
   </main>
 </body>
 </html>
