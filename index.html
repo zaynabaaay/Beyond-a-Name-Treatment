@@ -79,6 +79,12 @@
     section.treatment-section {
       padding: 5.5cqw 7%;
       background-color: #30261d;
+      background-image:
+        linear-gradient(90deg, rgb(23 16 12 / .78), rgb(23 16 12 / .68) var(--mobile-shade-until, var(--shade-until, 89%)), rgb(23 16 12 / .16)),
+        var(--section-photo);
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
       color: #E8DCC4;
       text-align: left;
       font: 400 clamp(1rem, 1.55cqw, 1.25rem) / 1.6 "Libre Baskerville", Georgia, serif;
@@ -102,8 +108,19 @@
     section.treatment-section > :last-child {
       margin-block-end: 0;
     }
+    #slide-2 { --section-photo: url("assets/wall-shadows.jpg"); }
+    #slide-3 { --section-photo: url("assets/open-notebook.jpg"); }
+    #slide-4 { --section-photo: url("assets/walking-group.jpg"); }
+    #slide-5 { --section-photo: url("assets/window-curtain.jpg"); }
+    #slide-6 { --section-photo: url("assets/dirt-road.jpg"); }
+    #slide-7 { --section-photo: url("assets/conversation.jpg"); }
+    #slide-8 { --section-photo: url("assets/open-door.jpg"); }
     #slide-2 {
-      --copy-width: 64cqw;
+      --copy-width: 55cqw;
+      --shade-until: 62%;
+    }
+    #slide-4, #slide-6, #slide-7 {
+      --shade-until: 81%;
     }
     #slide-2 p {
       font-size: clamp(1.1rem, 2.25cqw, 1.75rem);
@@ -113,6 +130,7 @@
     }
     @media (max-width: 600px) {
       section.treatment-section :is(p, ul) { max-width: none; }
+      section.treatment-section { --mobile-shade-until: 93%; }
     }
     nav:not([hidden]) {
       display: flex;
