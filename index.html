@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Beyond a Name</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      background: #110f0e;
+    }
+    .slide {
+      width: min(100vw, 177.777778vh);
+      width: min(100vw, 177.777778dvh);
+      aspect-ratio: 16 / 9;
+      container-type: inline-size;
+      display: grid;
+      align-items: center;
+      color: #f5eadd;
+      background:
+        radial-gradient(ellipse at 87% 60%, #5a342b 0%, transparent 58%),
+        linear-gradient(125deg, #211b19 15%, #372420 100%);
+    }
+    .cover-title {
+      margin: 0 10cqw;
+      font: 400 12cqw / .86 Georgia, "Times New Roman", serif;
+      letter-spacing: -.075em;
+    }
+    .cover-title span { display: block; }
+    .cover-title span + span {
+      margin: .12em 0 0 .68em;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <main class="slide">
+    <h1 class="cover-title"><span>Beyond</span> <span>a Name</span></h1>
+  </main>
+</body>
+</html>
